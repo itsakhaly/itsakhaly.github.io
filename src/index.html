@@ -18,11 +18,18 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.20/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.20/600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.20/800.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5.0.19/400-italic.css">
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="assets/vendor/three.module.min.js">
 <link rel="stylesheet" href="assets/css/site.css?v={{V_CSS}}">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Ali Khamis Ali","alternateName":"Akhaly","url":"https://itsakhaly.github.io/",
+ "image":"https://itsakhaly.github.io/assets/og-image.jpg","jobTitle":"Business Development | AI & Data | Aviation",
+ "address":{"@type":"PostalAddress","addressLocality":"Zanzibar","addressCountry":"TZ"},
+ "alumniOf":{"@type":"CollegeOrUniversity","name":"Lincoln University College, Malaysia"},
+ "knowsAbout":["Business development","Aviation","Data analytics","AI agents","Workflow automation"],
+ "sameAs":["https://www.linkedin.com/in/akhaly","https://github.com/itsakhaly","https://www.instagram.com/a.k.h.a.l.y"]}
+</script>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -221,7 +228,7 @@
 <p class="wave" data-wave="Tap the cover to open, then swipe or use the arrows"></p></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Certificate"><button type="button" class="lbx" aria-label="Close">✕</button><img alt=""></div>
 
-<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 <script type="module" src="assets/js/main.js?v={{V_MAIN}}"></script>
 <script src="assets/js/ui.js?v={{V_UI}}" defer></script>
 </body>

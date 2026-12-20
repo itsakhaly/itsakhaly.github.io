@@ -119,8 +119,7 @@ function handleTex(ok){ const {c, x, t} = canvasTex(64,64); x.fillStyle = ok ? '
   x.beginPath(); x.arc(32,32,24,0,Math.PI*2); x.fill(); x.stroke(); t.needsUpdate = true; return t; }
 const HANDLE = [handleTex(false), handleTex(true)], BADGE = badgeTex();
 const sprite = (map, w, h, order=5) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({map, transparent:true, depthWrite:false})); s.scale.set(w, h, 1); s.renderOrder = order; return s; };
-const handles = [];
-const addHandle = a => { const s = sprite(HANDLE[0], .085*KS, .085*KS, 7); s.position.copy(onRoute(a)); s.userData.a = a; train.add(s); handles.push(s); return s; };
+const addHandle = a => { const s = sprite(HANDLE[0], .085*KS, .085*KS, 7); s.position.copy(onRoute(a)); train.add(s); return s; };
 NODES.forEach(n => {
   n.card = canvasTex(256, 184); drawCard(n, 'idle', 0);
   n.mesh = new THREE.Mesh(new THREE.PlaneGeometry(NODE_W, NODE_H), new THREE.MeshBasicMaterial({map:n.card.t, transparent:true, side:THREE.DoubleSide, depthWrite:false}));

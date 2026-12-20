@@ -13,6 +13,8 @@ CSS and JS links get a short content hash (?v=...) so browsers always load the l
 import hashlib
 import html
 import json
+import shutil
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -28,6 +30,18 @@ def write(path, text):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding='utf-8')
     return hashlib.sha1(text.encode('utf-8')).hexdigest()[:8]
+
+
+ESBUILD = shutil.which('esbuild', path=str(ROOT / 'node_modules' / '.bin')) or shutil.which('esbuild')
+
+
+def minify(text, loader):
+    """Minify with esbuild when it is installed (npm install); otherwise ship the readable source."""
+    if not ESBUILD:
+        return text
+    out = subprocess.run([ESBUILD, '--minify', f'--loader={loader}', '--log-level=warning'],
+                         input=text, capture_output=True, text=True, check=True)
+    return out.stdout
 
 
 def esc(text):
@@ -70,9 +84,9 @@ globe = read('js/globe.js').replace('{{LAND}}', json.dumps(json.loads(read('data
 main_js = read('js/main.js').replace('{{GLOBE_JS}}', globe).replace('{{SHADER_JS}}', read('js/bubble-shader.js'))
 
 versions = {
-    '{{V_CSS}}': write('assets/css/site.css', read('css/site.css')),
-    '{{V_MAIN}}': write('assets/js/main.js', main_js),
-    '{{V_UI}}': write('assets/js/ui.js', read('js/ui.js')),
+    '{{V_CSS}}': write('assets/css/site.css', minify(read('css/site.css'), 'css')),
+    '{{V_MAIN}}': write('assets/js/main.js', minify(main_js, 'js')),
+    '{{V_UI}}': write('assets/js/ui.js', minify(read('js/ui.js'), 'js')),
 }
 
 page = read('index.html')
@@ -91,4 +105,5 @@ write('site.webmanifest', json.dumps({
 }, indent=2) + '\n')
 
 n_tools = sum(len(g['tools']) for g in data['groups'])
-print(f'built index.html ({len(page):,} bytes), {n_tools} tools, versions {", ".join(versions.values())}')
+print(f'built index.html ({len(page):,} bytes), {n_tools} tools, '
+      f'{"minified" if ESBUILD else "unminified (run npm install for esbuild)"}, versions {", ".join(versions.values())}')

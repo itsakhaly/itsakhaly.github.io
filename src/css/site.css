@@ -1,5 +1,11 @@
 /* itsakhaly portfolio: site styles (source: src/css/site.css) */
 
+/* ===== Fonts (self-hosted, Latin subset) ===== */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/inter-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+
 /* ===== Base, layout and shared components ===== */
 /* no blue selection or tap flash when dragging the globe, bubbles, book or cards */
 html{-webkit-tap-highlight-color:transparent}

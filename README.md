@@ -2,39 +2,49 @@
 
 Personal portfolio of **Ali Khamis Ali** (Akhaly), live at **https://itsakhaly.github.io**.
 
-A single-page site in dark navy frosted glass: a 3D globe towing an n8n-style workflow, draggable strength bubbles, experience, projects (including a readable 3D thesis book), tools, skills, education and contact.
+A single-page site in dark navy frosted glass:
+
+- a lit 3D globe with a modelled airliner flying the Zanzibar to Kuala Lumpur great-circle route, towing an n8n-style workflow (Business, Data, AI)
+- draggable glass strength bubbles that show what each combination creates
+- experience with certificates, projects (including a readable 3D thesis book and the EGX poster), tools, skills, education and contact
 
 ## Project layout
 
 ```
-src/                     source files (edit these)
-  index.html             page markup with {{placeholders}}
-  partials/projects.html project cards
-  css/site.css           all styles, grouped by section
-  js/main.js             three.js scene: globe, towed workflow, strength bubbles
-  js/globe.js            globe, plane and n8n workflow (inlined into main.js at build)
-  js/bubble-shader.js    glass bubble material (inlined into main.js at build)
-  js/ui.js               lightbox, certificates, thesis reader, navigation
-  data/tools.json        tools, groups and skills lists
-  data/*-icons.json      brand logo SVGs
-  data/land.json         globe land points (Tanzania and Malaysia highlighted)
-build.py                 builds the served files below
+src/                      source files: edit these
+  index.html              page markup with {{placeholders}}
+  partials/projects.html  project cards
+  css/site.css            styles, grouped by section
+  js/main.js              three.js scene and strength bubbles
+  js/globe.js             globe, airliner and n8n workflow (inlined into main.js)
+  js/bubble-shader.js     glass bubble material (inlined into main.js)
+  js/ui.js                lightbox, certificates, thesis reader, navigation
+  data/tools.json         tools, groups and skills
+  data/*-icons.json       brand logo SVGs
+  data/land.json          globe land points (Tanzania and Malaysia highlighted)
 
-index.html               built page (served)
-assets/css, assets/js    built styles and scripts (served)
-assets/vendor            three.js, self-hosted for fast loading
-assets/covers, thesis,   images, certificates and CV
-certificates, icons
+build.py                  builds the served files below
+index.html, 404.html      pages served by GitHub Pages
+assets/css, assets/js     built styles and scripts (minified)
+assets/fonts              self-hosted Inter and Instrument Serif (Latin)
+assets/vendor             three.js r160 (minified), self-hosted
+assets/...                images, certificates, thesis pages, CV, icons
+robots.txt, sitemap.xml, site.webmanifest
 ```
 
 ## Build
 
 ```
-python3 build.py
+npm install        # once: installs esbuild for minifying
+npm run build      # or: python3 build.py
 ```
 
-Requires Python 3 only. The build fills in projects, tools and skills, inlines the globe and shader code, and adds a short content hash to CSS and JS links so visitors always get the latest version. Commit the built files together with the sources; GitHub Pages serves the repository root.
+The build fills in projects, tools and skills, inlines the globe and shader code, minifies CSS and JS (when esbuild is installed), and adds a content hash to the CSS and JS links so visitors always get the latest version. Commit the built files together with the sources; GitHub Pages serves the repository root.
 
 ## Privacy
 
-Birth details on certificates are blurred, and the student ID is removed from the thesis pages and cover.
+Birth details on certificates are blurred, the student ID is removed from the thesis pages and cover, and a project partner's email is removed from the EGX poster.
+
+## Rights
+
+The code may be reused for learning. Personal content (text, CV, certificates, thesis pages, photos and the EGX poster) belongs to Ali Khamis Ali and is not licensed for reuse.
