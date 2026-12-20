@@ -81,11 +81,25 @@ h2{font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.12;margin:10px 0
 #bookLb{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;
   background:rgba(4,10,22,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);perspective:1400px;touch-action:none}
 #bookLb.on{display:flex;animation:fadein .3s ease}
-#bookLb .bk-slot{font-size:min(2.4vw,2.15vh);cursor:grab;margin-bottom:2vh}
-#bookLb .bk-slot:active{cursor:grabbing}
 #bookLb p{margin:0;color:#c9d8ea}
+.poster{cursor:zoom-in}.poster .bk-hint{color:#15305a;font-weight:600;opacity:.9;bottom:24px}
+.fbwrap{perspective:2400px;display:flex;justify-content:center}
+.fb{position:relative;transition:transform .8s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.leaf{position:absolute;top:0;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.1,.2,1),opacity .5s;cursor:pointer}
+.leaf>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff center/100% 100% no-repeat;overflow:hidden}
+.leaf>.bk{transform:rotateY(180deg)}
+.leaf>div::after{content:"";position:absolute;inset:0;pointer-events:none}
+.leaf>.fr::after{background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0) 7%)}
+.leaf>.bk::after{background:linear-gradient(270deg,rgba(0,0,0,.18),rgba(0,0,0,0) 7%)}
+.leaf .cv{border-radius:0 .6% .6% 0;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.leaf .ep{background:#f3efe4}
+.leaf .lth{background:#3a4157 url(assets/covers/thesis-leather.jpg) 0 0/120px auto;border-radius:.6% 0 0 .6%}
+.fbbar{display:flex;align-items:center;gap:16px;color:#dbe7f3;font-size:14px}
+.fbb{width:42px;height:42px;border-radius:50%;border:1px solid var(--edge2);background:rgba(255,255,255,.08);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.fbb:disabled{opacity:.3;cursor:default}
+.fbn{min-width:120px;text-align:center}
+
 @keyframes fadein{from{opacity:0}to{opacity:1}}
-@media (max-width:640px){#bookLb .bk-slot{font-size:min(3.7vw,2vh)}}
 </style>
 </head>
 <body>
@@ -99,11 +113,19 @@ nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;displ
 nav ul{display:flex;gap:2px;list-style:none;font-size:13px;color:var(--mute)}
 nav ul a{display:block;padding:7px 11px;border-radius:10px;text-decoration:none;transition:background .2s,color .2s}
 nav ul a:hover{background:var(--glass2);color:var(--ink)}
-@media (max-width:900px){nav{gap:0;padding:9px 18px}nav ul{display:none}}
+nav ul a.on{background:var(--glass2);color:var(--ink)}
+.menu{display:none;width:40px;height:36px;border:0;background:none;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.menu span{width:20px;height:2px;border-radius:2px;background:#dbe7f3;transition:transform .25s,opacity .25s}
+nav.open .menu span:first-child{transform:translateY(3.5px) rotate(45deg)} nav.open .menu span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+@media (max-width:900px){nav{gap:0;padding:6px 8px 6px 18px;width:calc(100% - 20px);justify-content:space-between}.menu{display:flex}
+  nav ul{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;grid-template-columns:1fr 1fr;gap:6px;padding:10px;border-radius:16px;
+    background:rgba(10,20,36,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--edge2);font-size:15px}
+  nav.open ul{display:grid} nav ul a{padding:11px 14px;background:rgba(255,255,255,.04)}}
 </style>
 <nav class="glass">
   <a class="logo" href="#hero">AKH<span>ALY</span></a>
   <ul><li><a href="#strengths">Strengths</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#tools">Tools</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
+  <button class="menu" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
 </nav>
 
 <main>
@@ -127,7 +149,12 @@ h1{font-size:clamp(40px,6.2vw,72px);font-weight:800;line-height:1.02;letter-spac
 .wave span{display:inline-block;opacity:.22;animation:wv 3.4s ease-in-out infinite;animation-delay:calc(var(--i)*75ms)}
 @keyframes wv{0%,100%{opacity:.22;transform:translateY(0)}35%{opacity:1;transform:translateY(-2px)}60%{opacity:.6}}
 #ropeSvg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-#ropePath{fill:none;stroke:rgba(214,230,255,.75);stroke-width:1.6;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(96,165,250,.6))}
+.n8b{fill:none;stroke:#c9d3e6;stroke-opacity:.8;stroke-width:2;stroke-linecap:round}
+.n8f{fill:none;stroke:#ff6d5a;stroke-width:2;stroke-linecap:round;stroke-dasharray:6 14;animation:n8flow 1.1s linear infinite;filter:drop-shadow(0 0 3px rgba(255,109,90,.55))}
+@keyframes n8flow{to{stroke-dashoffset:-20}}
+.n8h{fill:#c9d3e6;stroke:#0b1626;stroke-width:1.5}
+.tow{background:rgba(22,27,40,.92)!important;border:1.6px solid rgba(201,211,230,.55)!important;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.tow.b{border-color:#3b82f6!important}.tow.d{border-color:#10b981!important}.tow.a{border-color:#a855f7!important}
 .tow{position:fixed;left:0;top:0;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;pointer-events:none;transition:opacity .25s;z-index:3}
 .tow svg{width:20px;height:20px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tow.b svg{stroke:var(--biz)} .tow.d svg{stroke:var(--data)} .tow.a svg{stroke:var(--ai)}
@@ -156,14 +183,14 @@ h1{font-size:clamp(40px,6.2vw,72px);font-weight:800;line-height:1.02;letter-spac
       <div class="proof">
         <div class="glass"><b>20 wks</b><span>business development internship in aviation</span></div>
         <div class="glass"><b>4</b><span>projects: 2 completed, 2 in progress</span></div>
-        <div class="glass"><b>20+</b><span>AI, data and automation tools</span></div>
+        <div class="glass"><b>35+</b><span>tools across AI, data, automation and content</span></div>
         <div class="glass"><b>3.6</b><span>CGPA out of 4.0, airline and airport management</span></div>
       </div>
     </div>
     <div class="hero-vis" id="heroVis" aria-label="Globe with Tanzania and Zanzibar highlighted"><div class="hint wave" data-wave="Drag to spin the globe"></div></div>
   </div>
 </section>
-<svg id="ropeSvg" aria-hidden="true"><path id="ropePath"/></svg>
+<svg id="ropeSvg" aria-hidden="true"><defs><marker id="n8arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#c9d3e6"/></marker></defs><g id="ropeG"></g></svg>
 <div class="jet" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
 <div class="tow glass b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V14M9 20V10M14 20v-5M19 20V8M3 9l5-4 5 3 7-5M16 3h4v4"/></svg></div><div class="tow glass d" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></div><div class="tow glass a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5a3 3 0 0 0-5.6-1.5A3 3 0 0 0 4 7.5a3 3 0 0 0-.5 5.5A3 3 0 0 0 6 18a3 3 0 0 0 6 .5V5z"/><path d="M12 9h3M12 13h5M12 17h3"/><circle cx="16.5" cy="9" r="1.2"/><circle cx="18.5" cy="13" r="1.2"/><circle cx="16.5" cy="17" r="1.2"/></svg></div>
 <div id="znz" aria-hidden="true"><span>Zanzibar</span></div>
@@ -313,7 +340,7 @@ h1{font-size:clamp(40px,6.2vw,72px);font-weight:800;line-height:1.02;letter-spac
   
 </article>
 <article class="card glass reveal">
-  <div class="cover bookstage" role="button" tabindex="0" aria-label="Open the thesis as a 3D book"><div class="bk-slot"></div><span class="bk-hint">Tap to open · drag to turn</span></div>
+  <div class="cover bookstage" role="button" tabindex="0" aria-label="Open and read the thesis"><div class="bk-slot"></div><span class="bk-hint">Tap to read · drag to turn</span></div>
   <div class="meta"><span class="status done">Completed</span><span class="when">Aug 2026 - Oct 2026</span></div>
   <h3>Determinants of Airside Retail Purchase Intention at KLIA</h3><p>Final-year research at Kuala Lumpur International Airport on what drives passengers to shop airside.</p>
   <ul><li>Tested how Virtual Queuing, Smart Wayfinding and passenger flow affect shopping intention</li><li>Analysed 105 survey responses with regression in IBM SPSS</li><li>Found that passenger flow management had the strongest effect</li></ul>
@@ -321,7 +348,7 @@ h1{font-size:clamp(40px,6.2vw,72px);font-weight:800;line-height:1.02;letter-spac
   <div class="ask"><a class="btn sm primary" href="https://wa.me/255727364669?text=Hi%20Ali%2C%20I%20would%20like%20to%20know%20more%20about%20your%20KLIA%20airside%20retail%20research." target="_blank" rel="noopener">Ask on WhatsApp</a><a class="btn sm ghost glass" href="mailto:Akhalyofficial@gmail.com?subject=About%20your%20KLIA%20airside%20retail%20research">Email me</a></div>
 </article>
 <article class="card glass reveal">
-  <div class="cover"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><img src="assets/covers/air-cargo.jpg" alt="Air Cargo Logistics Startup cover" loading="lazy" onerror="this.remove()"></div>
+  <div class="cover poster" role="button" tabindex="0" data-full="assets/covers/egx-poster.jpg" aria-label="View the EGX project poster"><img src="assets/covers/egx-cover.jpg" alt="Eagle Global Express (EGX) logo with a delivery drone, cargo aircraft and electric vans" loading="lazy"><span class="bk-hint">Tap to view poster</span></div>
   <div class="meta"><span class="status done">Completed</span><span class="when">Aug 2024</span></div>
   <h3>Air Cargo Logistics Startup</h3><p>University project: a fictional air cargo company, developed with a team from idea to plan.</p>
   <ul><li>Business concept</li><li>Marketing strategy</li><li>Full project report</li></ul>
@@ -506,7 +533,10 @@ footer{padding:0 5vw 34px}
 <b>Lincoln University College<br>Malaysia</b>
 <b>November 2026</b></i>
 </div></template>
-<div id="bookLb" role="dialog" aria-label="Thesis in 3D"><button class="lbx" type="button" aria-label="Close">✕</button><div class="bk-slot"></div><p class="wave" data-wave="Drag to turn the book"></p></div>
+<div id="bookLb" role="dialog" aria-label="Thesis reader"><button class="lbx" type="button" aria-label="Close">✕</button>
+<div class="fbwrap"><div class="fb" aria-live="polite"></div></div>
+<div class="fbbar"><button class="fbb prev" type="button" aria-label="Previous page">‹</button><span class="fbn">Cover</span><button class="fbb next" type="button" aria-label="Next page">›</button></div>
+<p class="wave" data-wave="Tap the cover to open, then swipe or use the arrows"></p></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Certificate"><button type="button" class="lbx" aria-label="Close">✕</button><img alt=""></div>
 
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
@@ -588,7 +618,7 @@ function hiddenByGlobe(world, sx, sy){            // behind the globe and inside
   return Math.hypot(sx-cx, sy-cy) < rad; }
 
 /* tow rope: a verlet chain pinned to the plane's tail, so it trails, sags and sways like a real banner tow */
-const RN = 28, SPAN = 2.05, SEG = OR*SPAN/(RN-1);
+const RN = 25, SPAN = 2.5, SEG = OR*SPAN/(RN-1);   // rope ends at the last (AI) node
 const TOW_AT = [8, 16, 24];
 const node = [], prev = [];
 for (let i=0;i<RN;i++){ const p = onOrbit(.05 + i*SPAN/(RN-1)); node.push(p.clone()); prev.push(p.clone()); }
@@ -607,7 +637,6 @@ function stepRope(){
     if (i === 1) b.addScaledVector(d, -diff); else { a.addScaledVector(d, diff*.5); b.addScaledVector(d, -diff*.5); }
   }
 }
-const ropePath = document.getElementById('ropePath');
 const scr = (v)=>{ v3.copy(v); orbit.localToWorld(v3); const w = v3.clone(); v3.project(camera); return {x:(v3.x*.5+.5)*innerWidth, y:(-v3.y*.5+.5)*innerHeight, w}; };
 function flyJet(t, dt){
   const steps = Math.max(1, Math.round(dt/(1/60)));
@@ -616,18 +645,35 @@ function flyJet(t, dt){
   const ang = Math.atan2(A.y - P.y, A.x - P.x)*180/Math.PI + 90;
   jetEl.style.transform = `translate(${P.x}px,${P.y}px) translate(-50%,-50%) rotate(${ang}deg)`;
   jetEl.style.opacity = globe.visible && !hiddenByGlobe(P.w, P.x, P.y) ? 1 : 0;
-  // rope drawn as smooth visible runs
+  // n8n-style connections: plane -> Business -> Data -> AI, each link trimmed at the node edges
   const pts = node.map(n => { const s = scr(n); s.hid = !globe.visible || hiddenByGlobe(s.w, s.x, s.y); return s; });
-  let d = '', run = [];
-  const flush = () => { if (run.length > 1){ d += `M${run[0].x.toFixed(1)},${run[0].y.toFixed(1)}`;
-      for (let i=1;i<run.length-1;i++){ const mx = (run[i].x+run[i+1].x)/2, my = (run[i].y+run[i+1].y)/2; d += `Q${run[i].x.toFixed(1)},${run[i].y.toFixed(1)} ${mx.toFixed(1)},${my.toFixed(1)}`; }
-      const l = run[run.length-1]; d += `L${l.x.toFixed(1)},${l.y.toFixed(1)}`; } run = []; };
-  pts.forEach(p => { if (p.hid) flush(); else run.push(p); }); flush();
-  ropePath.setAttribute('d', d);
+  const iconR = (towEls[0] ? towEls[0].offsetWidth : 40)*.62 + 2, IDX = [0, ...TOW_AT];
+  let out = '';
+  for (let k=0; k<IDX.length-1; k++){
+    const seg = trimPoly(pts.slice(IDX[k], IDX[k+1]+1), k === 0 ? 12 : iconR, iconR);
+    let run = [], first = true;
+    const flush = (last) => { if (run.length > 1){ const d = smooth(run);
+        out += `<path class="n8b" d="${d}"${last ? ' marker-end="url(#n8arrow)"' : ''}/><path class="n8f" d="${d}"/>`;
+        if (first && !seg[0].hid) out += `<circle class="n8h" cx="${run[0].x.toFixed(1)}" cy="${run[0].y.toFixed(1)}" r="3.6"/>`; }
+      first = false; run = []; };
+    seg.forEach((p,i) => { if (p.hid) flush(false); else run.push(p); });
+    flush(!seg[seg.length-1].hid);
+  }
+  ropeG.innerHTML = out;
   towEls.forEach((el,i)=>{ const p = pts[TOW_AT[i]];
     el.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-50%)`;
     el.style.opacity = p.hid ? 0 : 1; });
 }
+const ropeG = document.getElementById('ropeG');
+function smooth(run){ let d = `M${run[0].x.toFixed(1)},${run[0].y.toFixed(1)}`;
+  for (let i=1;i<run.length-1;i++){ const mx = (run[i].x+run[i+1].x)/2, my = (run[i].y+run[i+1].y)/2; d += `Q${run[i].x.toFixed(1)},${run[i].y.toFixed(1)} ${mx.toFixed(1)},${my.toFixed(1)}`; }
+  const l = run[run.length-1]; return d + `L${l.x.toFixed(1)},${l.y.toFixed(1)}`; }
+function cutStart(poly, dist){ let acc = 0;
+  for (let i=0;i<poly.length-1;i++){ const a = poly[i], b = poly[i+1], L = Math.hypot(b.x-a.x, b.y-a.y);
+    if (acc + L >= dist){ const f = (dist-acc)/(L||1); return [{x:a.x+(b.x-a.x)*f, y:a.y+(b.y-a.y)*f, hid:a.hid&&b.hid}, ...poly.slice(i+1)]; }
+    acc += L; }
+  return poly.slice(-1); }
+function trimPoly(poly, a, b){ const p = cutStart(poly, a); return cutStart(p.slice().reverse(), b).reverse(); }
 const znzLabel = document.getElementById('znz');
 function placeZnz(){ const w = pin.getWorldPosition(new THREE.Vector3()); const n = w.clone().sub(globe.position);
   const facing = n.z > .3*R*globe.scale.x; v3.copy(w).project(camera);
@@ -662,6 +708,8 @@ const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
 function waveText(el, txt){ el.innerHTML = [...txt].map((c,i)=>`<span style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join(''); el.setAttribute('aria-label', txt); }
 document.querySelectorAll('[data-wave]').forEach(el=>waveText(el, el.dataset.wave));
 const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+document.querySelectorAll('.poster').forEach(c=>{ const o=()=>{ lbImg.src=c.dataset.full; lbImg.alt=c.getAttribute('aria-label').replace('View ',''); lb._t=performance.now(); lb.classList.add('open'); };
+  c.addEventListener('click',o); c.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); o(); } }); });
 document.querySelectorAll('.cert').forEach(b=>{ let lastTap=0, tipT;
   const openCert = () => { b.classList.remove('tip'); lbImg.src = b.dataset.full; lbImg.alt = b.getAttribute('aria-label').replace('View ',''); lb._t = performance.now(); lb.classList.add('open'); };
   b.addEventListener('dblclick', e=>{ e.preventDefault(); e.stopPropagation(); openCert(); });
@@ -891,13 +939,69 @@ function spin(book,host,idle){let ry=26,rx=8,drag=null,t0=performance.now(),last
   const up=()=>{if(drag){host._moved=drag.m>6;drag=null}};host.addEventListener('pointerup',up);host.addEventListener('pointercancel',up);
   (function loop(n){if(!drag&&n-last>1800&&idle()){ry+=(18+Math.sin((n-t0)/2600)*16-ry)*.03;rx+=(8-rx)*.03;set()}requestAnimationFrame(loop)})(t0);
   return{reset:()=>{ry=26;rx=8;set()}}}
+
+function reader(lb){
+  const fb=lb.querySelector('.fb'),nEl=lb.querySelector('.fbn'),pv=lb.querySelector('.prev'),nx=lb.querySelector('.next');
+  const P=i=>`url(assets/thesis/thesis-p${i}.jpg)`, COVER='url(assets/covers/thesis-front.jpg)';
+  const names=['Cover','Title page','Author declaration','Acknowledgement','Abstract','Abstrak','Back cover'];
+  let mode='',leaves=[],cur=0,pw=0;
+  const face=(cls,img)=>`<div class="${cls}"${img?` style="background-image:${img}"`:''}></div>`;
+  function build(){
+    const spread=innerWidth>=760; if((spread?'s':'m')===mode) return; mode=spread?'s':'m';
+    const spec=spread?[['fr cv',COVER,'bk ep',''],['fr',P(1),'bk',P(2)],['fr',P(3),'bk',P(4)],['fr',P(5),'bk ep',''],['fr ep','','bk lth','']]
+      :[['fr cv',COVER],['fr',P(1)],['fr',P(2)],['fr',P(3)],['fr',P(4)],['fr',P(5)],['fr lth','']];
+    fb.innerHTML=spec.map(s=>`<div class="leaf">${face(s[0],s[1])}${s[2]?face(s[2],s[3]):''}</div>`).join('');
+    leaves=[...fb.children]; cur=Math.min(cur,leaves.length); layout();
+  }
+  function layout(){
+    const spread=mode==='s', vw=innerWidth, vh=innerHeight;
+    pw=Math.floor(Math.min(spread?vw*.45:vw*.96, (vh-170)/1.294)); const ph=Math.round(pw*1.294);
+    fb.style.width=(spread?2*pw:pw)+'px'; fb.style.height=ph+'px';
+    leaves.forEach(l=>{l.style.width=pw+'px';l.style.left=(spread?pw:0)+'px'}); paint(true);
+  }
+  function paint(instant){
+    const N=leaves.length, spread=mode==='s';
+    leaves.forEach((l,i)=>{const f=i<cur;
+      if(instant){l.style.transition='none'; requestAnimationFrame(()=>l.style.transition='')}
+      l.style.transform=f?'rotateY(-180deg)':'rotateY(0)';
+      if(!spread) l.style.opacity=f?0:1;
+      l.style.zIndex=f?i+1:N-i;});
+    fb.style.transform=spread?(cur===0?`translateX(${-pw/2}px)`:cur===N?`translateX(${pw/2}px)`:'none'):'none';
+    const k=spread?(cur===0?0:cur===N?6:null):Math.min(cur,6);
+    nEl.textContent=k===null?['','Title page','Declaration · Acknowledgement','Abstract · Abstrak','End'][cur]:names[k];
+    pv.disabled=cur===0; nx.disabled=cur===N;
+  }
+  function go(d){const N=leaves.length,n=Math.max(0,Math.min(N,cur+d)); if(n===cur)return;
+    const l=leaves[d>0?cur:n]; cur=n; paint(false); l.style.zIndex=200;
+    clearTimeout(l._t); l._t=setTimeout(()=>paint(false),820);}
+  pv.onclick=e=>{e.stopPropagation();go(-1)}; nx.onclick=e=>{e.stopPropagation();go(1)};
+  let sx=null; fb.addEventListener('pointerdown',e=>{sx=e.clientX});
+  fb.addEventListener('pointerup',e=>{if(sx===null)return; const dx=e.clientX-sx; sx=null;
+    if(Math.abs(dx)>40) go(dx<0?1:-1); else { const r=fb.getBoundingClientRect(); go(e.clientX>r.left+r.width/2||cur===0?1:-1); }});
+  addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return; if(e.key==='ArrowRight')go(1); if(e.key==='ArrowLeft')go(-1)});
+  addEventListener('resize',()=>{if(!lb.classList.contains('on'))return; build(); layout()});
+  return {reset(){build();cur=0;},layout(){build();layout()}};
+}
 document.querySelectorAll('.bookstage').forEach(st=>{
   const b=mk(st.querySelector('.bk-slot'));spin(b,st,()=>true);
-  const lb=document.getElementById('bookLb'),big=mk(lb.querySelector('.bk-slot'));const ctl=spin(big,lb.querySelector('.bk-slot'),()=>lb.classList.contains('on'));
-  const open=()=>{if(st._moved){st._moved=false;return}ctl.reset();lb.classList.add('on');const w=lb.querySelector('.wave');if(w&&!w.children.length)w.innerHTML=[...w.dataset.wave].map((c,i)=>`<span style="--i:${i}">${c===" "?"&nbsp;":c}</span>`).join("")};
+  const lb=document.getElementById('bookLb');const ctl=reader(lb);
+  const open=()=>{if(st._moved){st._moved=false;return}ctl.reset();lb.classList.add('on');ctl.layout();const w=lb.querySelector('.wave');if(w&&!w.children.length)w.innerHTML=[...w.dataset.wave].map((c,i)=>`<span style="--i:${i}">${c===" "?"&nbsp;":c}</span>`).join("")};
   st.addEventListener('click',open);st.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
   const close=()=>lb.classList.remove('on');lb.querySelector('.lbx').onclick=close;
   lb.addEventListener('click',e=>{if(e.target===lb)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 });})();
+</script>
+<script>
+(()=>{const nav=document.querySelector('nav'),menu=nav.querySelector('.menu'),links=[...nav.querySelectorAll('ul a')];
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href'),s=id.length>1&&document.querySelector(id);if(!s)return;
+  e.preventDefault();nav.classList.remove('open');menu.setAttribute('aria-expanded',false);
+  s.querySelectorAll('.reveal').forEach(r=>r.classList.add('in'));
+  const y=id==='#hero'?0:s.getBoundingClientRect().top+scrollY-(nav.getBoundingClientRect().bottom+10);
+  scrollTo({top:Math.max(0,y),behavior:'smooth'});history.replaceState(null,'',id);}));
+addEventListener('click',e=>{if(!nav.contains(e.target))nav.classList.remove('open')});
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const mark=()=>{const y=innerHeight*.35;let k=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<y)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))};
+addEventListener('scroll',mark,{passive:true});mark();})();
 </script></body>
 </html>
