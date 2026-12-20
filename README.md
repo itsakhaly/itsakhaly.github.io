@@ -47,4 +47,4 @@ Birth details on certificates are blurred, the student ID is removed from the th
 
 ## Rights
 
-The code may be reused for learning. Personal content (text, CV, certificates, thesis pages, photos and the EGX poster) belongs to Ali Khamis Ali and is not licensed for reuse.
+The source code is MIT licensed. Personal content (text, CV, certificates, thesis pages, photos and the EGX poster) belongs to Ali Khamis Ali and is not licensed for reuse. See LICENSE. To report a security or privacy issue, see SECURITY.md.
