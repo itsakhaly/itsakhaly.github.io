@@ -48,6 +48,42 @@ h2{font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.12;margin:10px 0
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* 3D thesis book */
+.bookstage{container-type:size;cursor:pointer;display:flex;align-items:center;justify-content:center;perspective:900px;
+  background:radial-gradient(60% 70% at 50% 55%,rgba(96,165,250,.18),transparent 70%),linear-gradient(160deg,#0d1b33,#08111f)}
+.bk-slot{font-size:5.6px;font-size:calc(74cqh / 29.7);margin-bottom:6cqh}
+.bk-hint{position:absolute;left:0;right:0;text-align:center;bottom:5px;font:italic 11.5px "Instrument Serif",Georgia,serif;color:#b9cde3;opacity:.8}
+.book{--d:2.6em;position:relative;width:21em;height:29.7em;transform-style:preserve-3d;transform:rotateX(8deg) rotateY(26deg);will-change:transform}
+.book>i{position:absolute;display:block;backface-visibility:hidden;font-style:normal}
+.bk-front,.bk-back{inset:0;border-radius:.25em .6em .6em .25em;background:linear-gradient(100deg,#141f42 0%,#1b2a55 8%,#19264d 55%,#16234a 100%)}
+.bk-front{transform:translateZ(calc(var(--d)/2));display:flex!important;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:5.4em 2.4em 4.6em;text-align:center;font-family:Arial,Helvetica,"Liberation Sans",sans-serif;text-transform:uppercase;
+  box-shadow:inset .5em 0 .6em -.3em rgba(0,0,0,.55),inset -.1em 0 0 rgba(255,255,255,.06)}
+.bk-front b,.bk-spine b{font-weight:400;background:linear-gradient(115deg,#b8892a 0%,#f2d27a 30%,#c99a35 50%,#f6dc8e 70%,#b08024 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s ease-in-out infinite}
+@keyframes foil{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.bk-front b{display:block;font-size:.64em;line-height:1.5;letter-spacing:.02em}
+.bk-front .t{font-size:.64em}
+.bk-back{transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
+.bk-spine{width:var(--d);height:100%;left:calc(50% - var(--d)/2);background:linear-gradient(90deg,#101a38,#1d2c5a 45%,#131f44);
+  transform:rotateY(-90deg) translateZ(10.5em);display:flex!important;flex-direction:column;align-items:center;justify-content:space-between;padding:3.2em 0 2.6em}
+.bk-spine b{white-space:nowrap;writing-mode:vertical-rl;font:400 .5em Arial,Helvetica,sans-serif;letter-spacing:.04em;word-spacing:.1em}
+.bk-pages{width:calc(var(--d) - .3em);height:calc(100% - .7em);top:.35em;left:calc(50% - var(--d)/2 + .15em);
+  transform:rotateY(90deg) translateZ(10.35em);background:repeating-linear-gradient(90deg,#f4efe3 0 .12em,#ddd5c3 .12em .2em)}
+.bk-top,.bk-bot{width:calc(100% - .5em);height:calc(var(--d) - .3em);left:0;top:calc(50% - var(--d)/2 + .15em);
+  background:linear-gradient(90deg,#d9d1bd,#f1ebdd 40%,#e6dfcd)}
+.bk-top{transform:rotateX(90deg) translateZ(14.5em)} .bk-bot{transform:rotateX(-90deg) translateZ(14.5em)}
+.book::after{content:"";position:absolute;left:8%;right:2%;bottom:-2.6em;height:2.2em;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);transform:rotateX(90deg) translateZ(-15.2em);filter:blur(.3em)}
+#bookLb{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;
+  background:rgba(4,10,22,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);perspective:1400px;touch-action:none}
+#bookLb.on{display:flex;animation:fadein .3s ease}
+#bookLb .bk-slot{font-size:min(2.4vw,2.15vh);cursor:grab;margin-bottom:2vh}
+#bookLb .bk-slot:active{cursor:grabbing}
+#bookLb p{margin:0;color:#c9d8ea}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media (max-width:640px){#bookLb .bk-slot{font-size:min(3.7vw,2vh)}}
 </style>
 </head>
 <body>
@@ -275,7 +311,7 @@ h1{font-size:clamp(40px,6.2vw,72px);font-weight:800;line-height:1.02;letter-spac
   
 </article>
 <article class="card glass reveal">
-  <div class="cover"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><img src="assets/covers/klia-research.jpg" alt="Determinants of Airside Retail Purchase Intention at KLIA cover" loading="lazy" onerror="this.remove()"></div>
+  <div class="cover bookstage" role="button" tabindex="0" aria-label="Open the thesis as a 3D book"><div class="bk-slot"></div><span class="bk-hint">Tap to open · drag to turn</span></div>
   <div class="meta"><span class="status done">Completed</span><span class="when">Aug 2026 - Oct 2026</span></div>
   <h3>Determinants of Airside Retail Purchase Intention at KLIA</h3><p>Final-year research at Kuala Lumpur International Airport on what drives passengers to shop airside.</p>
   <ul><li>Tested how Virtual Queuing, Smart Wayfinding and passenger flow affect shopping intention</li><li>Analysed 105 survey responses with regression in IBM SPSS</li><li>Found that passenger flow management had the strongest effect</li></ul>
@@ -452,6 +488,18 @@ footer{padding:0 5vw 34px}
   <div class="copy">© 2026 Ali Khamis Ali</div>
 </footer>
 <div id="tip"></div>
+
+<template id="bookTpl"><div class="book">
+<i class="bk-back"></i><i class="bk-pages"></i><i class="bk-top"></i><i class="bk-bot"></i>
+<i class="bk-spine"><b>SCHOOL OF BUSINESS AND MANAGEMENT</b><b>ALI KHAMIS ALI</b><b>NOVEMBER 2026</b></i>
+<i class="bk-front"><b class="t">Determinants of airside retail purchase intention among departing passengers at Kuala Lumpur International Airport</b>
+<b>Ali Khamis Ali</b>
+<b>Thesis submitted in fulfilment of the requirements for the degree of Bachelor of Business Administration in Airline and Airport Management</b>
+<b>School of Business and Management</b>
+<b>Lincoln University College<br>Malaysia</b>
+<b>November 2026</b></i>
+</div></template>
+<div id="bookLb" role="dialog" aria-label="Thesis in 3D"><button class="lbx" type="button" aria-label="Close">✕</button><div class="bk-slot"></div><p class="wave" data-wave="Drag to turn the book"></p></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Certificate"><button type="button" class="lbx" aria-label="Close">✕</button><img alt=""></div>
 
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
@@ -793,5 +841,25 @@ const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 }
 </script>
-</body>
+
+<script>
+(()=>{const tpl=document.getElementById('bookTpl');if(!tpl)return;
+const mk=slot=>{slot.appendChild(tpl.content.cloneNode(true));return slot.querySelector('.book')};
+function spin(book,host,idle){let ry=26,rx=8,drag=null,t0=performance.now(),last=0;
+  const set=()=>book.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+  host.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ry,rx,m:0};host.setPointerCapture&&host.setPointerCapture(e.pointerId)});
+  host.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m=Math.max(drag.m,Math.abs(dx)+Math.abs(dy));
+    ry=drag.ry+dx*.45;rx=Math.max(-35,Math.min(35,drag.rx-dy*.3));set();last=performance.now()});
+  const up=()=>{if(drag){host._moved=drag.m>6;drag=null}};host.addEventListener('pointerup',up);host.addEventListener('pointercancel',up);
+  (function loop(n){if(!drag&&n-last>1800&&idle()){ry+=(18+Math.sin((n-t0)/2600)*16-ry)*.03;rx+=(8-rx)*.03;set()}requestAnimationFrame(loop)})(t0);
+  return{reset:()=>{ry=26;rx=8;set()}}}
+document.querySelectorAll('.bookstage').forEach(st=>{
+  const b=mk(st.querySelector('.bk-slot'));spin(b,st,()=>true);
+  const lb=document.getElementById('bookLb'),big=mk(lb.querySelector('.bk-slot'));const ctl=spin(big,lb.querySelector('.bk-slot'),()=>lb.classList.contains('on'));
+  const open=()=>{if(st._moved){st._moved=false;return}ctl.reset();lb.classList.add('on');const w=lb.querySelector('.wave');if(w&&!w.children.length)w.innerHTML=[...w.dataset.wave].map((c,i)=>`<span style="--i:${i}">${c===" "?"&nbsp;":c}</span>`).join("")};
+  st.addEventListener('click',open);st.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+  const close=()=>lb.classList.remove('on');lb.querySelector('.lbx').onclick=close;
+  lb.addEventListener('click',e=>{if(e.target===lb)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+});})();
+</script></body>
 </html>
