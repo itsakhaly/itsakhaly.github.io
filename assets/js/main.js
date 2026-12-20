@@ -125,28 +125,33 @@ function flyJet(t, dt){
   placeOcc(jetEl, P.x, P.y, P.w, jw, jw); jetEl.style.transform += ` rotate(${ang.toFixed(1)}deg)`;
 
   const pts = node.map(n => { const s = scr(n); s.b = behind(s.w); return s; });
-  const st = runState(t), card = towEls[0].querySelector('.nd'), half = card.offsetWidth/2;
-  const IDX = [0, ...TOW_AT], gap = half*1.05 + 7;
+  const st = runState(t), IDX = [0, ...TOW_AT];
+  // each node lines up with the rope like a carriage: its front handle faces the plane, its back handle the next node
+  const nodes = towEls.map((el,i) => { const k = TOW_AT[i], p = pts[k], q = pts[Math.max(0, k-3)];
+    const a = Math.atan2(q.y - p.y, q.x - p.x), card = el.firstElementChild, hw = card.offsetWidth/2;
+    const c = Math.cos(a), s = Math.sin(a);
+    return {el, card, p, a, hw, hh: card.offsetHeight/2, inH:{x:p.x + c*hw, y:p.y + s*hw, b:p.b}, outH:{x:p.x - c*hw, y:p.y - s*hw, b:p.b}}; });
   let back = '', front = '';
   const put = (isBack, svg) => { if (isBack) back += svg; else front += svg; };
+  const handle = (x, y, b, ok) => put(b, `<circle class="e-h${ok ? ' ok' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2"/>`);
   for (let k=0; k<3; k++){
-    const seg = trimPoly(pts.slice(IDX[k], IDX[k+1]+1), k === 0 ? 14 : gap, gap), s = st[k];
+    const n1 = nodes[k], n0 = k ? nodes[k-1] : null;
+    const mid = trimPoly(pts.slice(IDX[k], IDX[k+1]+1), (n0 ? n0.hw : 16)*1.4, n1.hw*1.4), s = st[k];
+    const seg = [n0 ? n0.outH : mid[0], ...mid.slice(1, -1), n1.inH];   // ends sit exactly on the node handles
     if (!globe.visible || seg.length < 2) continue;
     eachRun(seg, (run, b) => put(b, `<path class="e-base" d="${smooth(run)}"/>`));
     if (s.p > 0){ const part = partPoly(seg, s.p);
       if (part.length > 1) eachRun(part, (run, b) => put(b, `<path class="e-run" style="opacity:${s.fade.toFixed(2)}" d="${smooth(run)}"/>`)); }
-    const done = s.p >= 1 && s.fade > .5 ? ' ok' : '';
-    const o = seg[0]; put(o.b, `<circle class="e-out${done}" cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="4"/>`);
-    const z = seg[seg.length-1], y0 = seg[seg.length-2], a = Math.atan2(z.y - y0.y, z.x - y0.x);
-    const ax = z.x - Math.cos(a)*5, ay = z.y - Math.sin(a)*5, deg = (a*180/Math.PI).toFixed(1);
-    put(z.b, `<path class="e-arrow${done}" transform="translate(${ax.toFixed(1)},${ay.toFixed(1)}) rotate(${deg})" d="M-7,-4.5 L1,0 L-7,4.5 Z"/>`
-           + `<rect class="e-in${done}" transform="translate(${z.x.toFixed(1)},${z.y.toFixed(1)}) rotate(${deg})" x="-1" y="-6" width="4" height="12" rx="1.2"/>`);
-    if (done && innerWidth > 700){ const m = seg[Math.floor(seg.length/2)]; put(m.b, `<text class="e-lbl" x="${(m.x+6).toFixed(1)}" y="${(m.y-7).toFixed(1)}" style="opacity:${s.fade.toFixed(2)}">1 item</text>`); }
+    const done = s.p >= 1 && s.fade > .5;
+    const o = seg[0], z = seg[seg.length-1];
+    handle(o.x, o.y, o.b, s.p > 0 && s.fade > .5);   // output: plane tail or the previous node's back
+    handle(z.x, z.y, z.b, done);                      // input: this node's front
   }
   ropeBack.innerHTML = back; ropeFront.innerHTML = front;
-  towEls.forEach((el,i)=>{ const p = pts[TOW_AT[i]];
-    placeOcc(el, p.x, p.y, p.w, el.offsetWidth/2, half);
-    el.classList.toggle('run', st[i].run); el.classList.toggle('ok', st[i].ok); });
+  nodes.forEach((n,i) => { const deg = (n.a*180/Math.PI).toFixed(1);
+    placeOcc(n.el, n.p.x, n.p.y, n.p.w, n.el.offsetWidth/2, n.hh);
+    n.card.style.transform = `rotate(${deg}deg)`; n.card.firstElementChild.style.transform = `rotate(${-deg}deg)`;
+    n.el.classList.toggle('run', st[i].run); n.el.classList.toggle('ok', st[i].ok); });
 }
 function eachRun(poly, fn){                       // split a polyline where it crosses behind/in front of the globe
   let run = [poly[0]], b = poly[0].b;

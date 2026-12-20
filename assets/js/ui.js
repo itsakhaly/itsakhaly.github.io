@@ -86,11 +86,13 @@ document.querySelectorAll('.bookstage').forEach(st=>{
 
 /* ---------- navigation ---------- */
 (()=>{const nav=document.querySelector('nav'),menu=nav.querySelector('.menu'),links=[...nav.querySelectorAll('ul a')];
+const navH=()=>Math.round(nav.getBoundingClientRect().bottom+8);
+const setNavH=()=>document.documentElement.style.setProperty('--navh',navH()+'px');setNavH();addEventListener('resize',setNavH);
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href'),s=id.length>1&&document.querySelector(id);if(!s)return;
   e.preventDefault();nav.classList.remove('open');menu.setAttribute('aria-expanded',false);
   s.querySelectorAll('.reveal').forEach(r=>r.classList.add('in'));
-  const y=id==='#hero'?0:s.getBoundingClientRect().top+scrollY-(nav.getBoundingClientRect().bottom+10);
+  const y=(id==='#hero'||id==='#strengths')?s.offsetTop*(id!=='#hero'):s.getBoundingClientRect().top+scrollY-navH();
   scrollTo({top:Math.max(0,y),behavior:'smooth'});history.replaceState(null,'',id);}));
 addEventListener('click',e=>{if(!nav.contains(e.target))nav.classList.remove('open')});
 const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
