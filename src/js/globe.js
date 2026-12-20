@@ -113,8 +113,6 @@ function drawCard(n, state, spin){
 }
 function iconTex(n){ const {c, x, t} = canvasTex(128,128); x.scale(128/24,128/24); x.lineWidth = 1.8; x.lineCap = x.lineJoin = 'round'; x.strokeStyle = n.color;
   n.icon.forEach(d => x.stroke(new Path2D(d))); (n.dots||[]).forEach(([cx,cy]) => { x.beginPath(); x.arc(cx,cy,1.2,0,Math.PI*2); x.stroke(); }); t.needsUpdate = true; return t; }
-function labelTex(text){ const {c, x, t} = canvasTex(256,64); x.font = '600 34px Inter, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.shadowColor = 'rgba(0,0,0,.8)'; x.shadowBlur = 8; x.fillStyle = '#d4d8e3'; x.fillText(text, 128, 34); t.needsUpdate = true; return t; }
 function badgeTex(){ const {c, x, t} = canvasTex(64,64); x.fillStyle = '#3ec476'; x.beginPath(); x.arc(32,32,26,0,Math.PI*2); x.fill();
   x.strokeStyle = '#08121f'; x.lineWidth = 7; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(19,33); x.lineTo(28,42); x.lineTo(45,23); x.stroke(); t.needsUpdate = true; return t; }
 function handleTex(ok){ const {c, x, t} = canvasTex(64,64); x.fillStyle = ok ? '#123322' : '#0b1626'; x.strokeStyle = ok ? '#3ec476' : '#a9afc2'; x.lineWidth = 9;
@@ -128,7 +126,6 @@ NODES.forEach(n => {
   n.mesh = new THREE.Mesh(new THREE.PlaneGeometry(NODE_W, NODE_H), new THREE.MeshBasicMaterial({map:n.card.t, transparent:true, side:THREE.DoubleSide, depthWrite:false}));
   n.mesh.renderOrder = 4; n.mesh.position.copy(onRoute(n.at)); train.add(n.mesh);
   n.icon = sprite(iconTex(n), .19*KS, .19*KS, 6); n.icon.position.copy(onRoute(n.at)); train.add(n.icon);
-  n.label = sprite(labelTex(n.name), .44*KS, .11*KS, 6); train.add(n.label);
   n.badge = sprite(BADGE, .1*KS, .1*KS, 8); n.badge.visible = false; train.add(n.badge);
   n.front = addHandle(n.at + NODE_A/2); if (!n.last) n.back = addHandle(n.at - NODE_A/2);
 });
@@ -171,14 +168,13 @@ function flyJet(t, dt){
     n.mesh.getWorldPosition(tmp.w); tmp.t.copy(tangentAt(n.at)).applyQuaternion(tmp.pq).normalize();
     const view = camera.position.clone().sub(tmp.w).normalize(), nrm = view.addScaledVector(tmp.t, -view.dot(tmp.t)).normalize();
     tmp.b.crossVectors(nrm, tmp.t); tmp.m.makeBasis(tmp.t, tmp.b, nrm); tmp.q.setFromRotationMatrix(tmp.m); n.mesh.quaternion.copy(inv).multiply(tmp.q);
-    // name under the card and a success tick on its corner, placed in screen terms
+    // success tick on the card's corner, placed in screen terms
     const down = tmp.up.clone().negate().applyQuaternion(inv), sideW = tmp.t.clone().applyQuaternion(inv);
-    n.label.position.copy(n.mesh.position).addScaledVector(down, NODE_H*.82);
     n.badge.position.copy(n.mesh.position).addScaledVector(down, NODE_H*.42).addScaledVector(sideW, -NODE_W*.42);
     // fade a node out as it turns edge-on near the globe's rim, instead of letting it crumple
     const edge = Math.abs(camera.position.clone().sub(tmp.w).normalize().dot(tmp.t));
     n.vis = 1 - Math.max(0, Math.min(1, (edge - .55)/.3));
-    n.mesh.material.opacity = n.icon.material.opacity = n.label.material.opacity = n.vis;
+    n.mesh.material.opacity = n.icon.material.opacity = n.vis;
     n.badge.visible = ok && fade > .5 && n.vis > .3; n.badge.material.opacity = n.vis;
     n.front.material.opacity = n.vis; if (n.back) n.back.material.opacity = n.vis;
   });
