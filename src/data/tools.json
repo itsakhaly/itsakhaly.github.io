@@ -1,0 +1,323 @@
+{
+ "groups": [
+  {
+   "title": "AI & automation",
+   "tools": [
+    {
+     "id": "cc",
+     "name": "Claude Code",
+     "desc": "AI-assisted development: building tools, automations and websites.",
+     "icon": "claude"
+    },
+    {
+     "id": "codex",
+     "name": "OpenAI Codex",
+     "desc": "AI coding agent for writing and reviewing code.",
+     "mono": "Cx"
+    },
+    {
+     "id": "n8n",
+     "name": "n8n",
+     "desc": "Workflow automation and AI agents, self-hosted.",
+     "mono": "n8n"
+    },
+    {
+     "id": "zap",
+     "name": "Zapier",
+     "desc": "No-code automations between everyday apps.",
+     "mono": "Zap"
+    },
+    {
+     "id": "manus",
+     "name": "Manus AI",
+     "desc": "AI agent for research and multi-step tasks.",
+     "mono": "Ma"
+    },
+    {
+     "id": "gemini",
+     "name": "Google Gemini",
+     "desc": "AI model I use inside automations.",
+     "icon": "googlegemini"
+    },
+    {
+     "id": "ollama",
+     "name": "Ollama",
+     "desc": "Running AI models locally.",
+     "icon": "ollama"
+    },
+    {
+     "id": "docker",
+     "name": "Docker",
+     "desc": "Running self-hosted tools such as n8n.",
+     "icon": "docker"
+    }
+   ]
+  },
+  {
+   "title": "Data & analytics",
+   "tools": [
+    {
+     "id": "excel",
+     "name": "Microsoft Excel",
+     "desc": "Data cleaning, pivot tables and reporting.",
+     "mono": "XL"
+    },
+    {
+     "id": "pbi",
+     "name": "Power BI",
+     "desc": "Dashboards and data visuals.",
+     "mono": "BI"
+    },
+    {
+     "id": "sheets",
+     "name": "Google Sheets",
+     "desc": "Shared trackers and live data.",
+     "icon": "googlesheets"
+    },
+    {
+     "id": "gas",
+     "name": "Google Apps Script",
+     "desc": "Automating Google Sheets and Drive.",
+     "icon": "googleappsscript"
+    },
+    {
+     "id": "spss",
+     "name": "IBM SPSS",
+     "desc": "Survey analysis and regression.",
+     "mono": "SPSS"
+    },
+    {
+     "id": "py",
+     "name": "Python (basic)",
+     "desc": "Basic scripts for cleaning and analysing data.",
+     "mono": "Py"
+    },
+    {
+     "id": "sql",
+     "name": "SQL (basic)",
+     "desc": "Basic queries to pull and filter data.",
+     "mono": "SQL"
+    }
+   ]
+  },
+  {
+   "title": "Customers & business",
+   "tools": [
+    {
+     "id": "wa",
+     "name": "WhatsApp Business",
+     "desc": "Enquiry flows and customer messaging (Meta Business Suite).",
+     "icon": "whatsapp"
+    },
+    {
+     "id": "tg",
+     "name": "Telegram",
+     "desc": "Bot channel for enquiry and booking agents.",
+     "icon": "telegram"
+    },
+    {
+     "id": "qb",
+     "name": "QuickBooks",
+     "desc": "Invoicing and bookkeeping.",
+     "icon": "quickbooks"
+    },
+    {
+     "id": "meta",
+     "name": "Meta Business Suite",
+     "desc": "Managing business pages, inbox and WhatsApp Flows.",
+     "mono": "Meta"
+    },
+    {
+     "id": "fb",
+     "name": "Facebook",
+     "desc": "Business page and customer messages.",
+     "mono": "Fb"
+    },
+    {
+     "id": "ig",
+     "name": "Instagram",
+     "desc": "Content and audience for the brand.",
+     "mono": "Ig"
+    },
+    {
+     "id": "zoho",
+     "name": "Zoho",
+     "desc": "Business apps for CRM and email.",
+     "mono": "Zoho"
+    }
+   ]
+  },
+  {
+   "title": "Content & media",
+   "tools": [
+    {
+     "id": "el",
+     "name": "ElevenLabs",
+     "desc": "AI voiceovers and sound.",
+     "icon": "elevenlabs"
+    },
+    {
+     "id": "suno",
+     "name": "Suno",
+     "desc": "AI music for videos.",
+     "mono": "Suno"
+    },
+    {
+     "id": "canva",
+     "name": "Canva",
+     "desc": "Graphics, posts and presentations.",
+     "mono": "Cv"
+    },
+    {
+     "id": "capcut",
+     "name": "CapCut",
+     "desc": "Video editing for reels and shorts.",
+     "mono": "CC"
+    },
+    {
+     "id": "gflow",
+     "name": "Google Flow",
+     "desc": "AI video generation.",
+     "mono": "Flow"
+    },
+    {
+     "id": "blender",
+     "name": "Blender",
+     "desc": "3D models, scenes and renders.",
+     "icon": "blender"
+    },
+    {
+     "id": "hf",
+     "name": "HyperFrames",
+     "desc": "Motion graphics built in code.",
+     "mono": "HF"
+    },
+    {
+     "id": "rm",
+     "name": "Remotion",
+     "desc": "Programmatic video with React.",
+     "mono": "Rm"
+    },
+    {
+     "id": "hg",
+     "name": "Higgsfield",
+     "desc": "AI video effects and shots.",
+     "mono": "Hg"
+    }
+   ]
+  },
+  {
+   "title": "Workspace",
+   "tools": [
+    {
+     "id": "gh",
+     "name": "GitHub",
+     "desc": "Code and projects, including this website.",
+     "icon": "github"
+    },
+    {
+     "id": "notion",
+     "name": "Notion",
+     "desc": "Plans, notes and project pages.",
+     "icon": "notion"
+    },
+    {
+     "id": "obs",
+     "name": "Obsidian",
+     "desc": "Knowledge vault for learning and projects.",
+     "icon": "obsidian"
+    },
+    {
+     "id": "nlm",
+     "name": "NotebookLM",
+     "desc": "Study notebooks, guides and quizzes.",
+     "mono": "NLM"
+    },
+    {
+     "id": "gws",
+     "name": "Google Workspace",
+     "desc": "Gmail, Drive, Docs and Meet for daily work.",
+     "mono": "G"
+    },
+    {
+     "id": "teams",
+     "name": "Microsoft Teams",
+     "desc": "Meetings and team chat.",
+     "mono": "T"
+    }
+   ]
+  }
+ ],
+ "simpleIconColors": {
+  "claude": "D97757",
+  "n8n": "FF91AC",
+  "ollama": "FFFFFF",
+  "googlegemini": "8E75B2",
+  "docker": "6172FF",
+  "googlesheets": "34A853",
+  "googleappsscript": "4285F4",
+  "whatsapp": "25D366",
+  "telegram": "26A5E4",
+  "quickbooks": "2CA01C",
+  "elevenlabs": "FFFFFF",
+  "blender": "E87D0D",
+  "github": "FFFFFF",
+  "notion": "FFFFFF",
+  "obsidian": "9B6BFF"
+ },
+ "brandIcons": [
+  "canva",
+  "capcut",
+  "codex",
+  "excel",
+  "fb",
+  "gws",
+  "hf",
+  "hg",
+  "ig",
+  "manus",
+  "meta",
+  "n8n",
+  "nlm",
+  "pbi",
+  "py",
+  "rm",
+  "spss",
+  "sql",
+  "suno",
+  "teams",
+  "zap",
+  "zoho"
+ ],
+ "skills": {
+  "technical": [
+   "AI agents & chatbots",
+   "AI-assisted development",
+   "Workflow automation (n8n)",
+   "API & MCP integration",
+   "Data cleaning & ETL",
+   "Dashboards & data visualisation",
+   "Statistical analysis (regression, SPSS)",
+   "Spreadsheet modelling (Excel, Sheets)",
+   "Scripting (Apps Script)",
+   "Market research & competitor analysis",
+   "Business development & lead management",
+   "AI video, voice & 3D content",
+   "Motion graphics",
+   "Airline & airport operations",
+   "Fuel tank safety (CAAM)",
+   "Invoicing & quotations (QuickBooks)"
+  ],
+  "professional": [
+   "Communication: Swahili (native), English (fluent)",
+   "Customer service",
+   "Stakeholder & partner relations",
+   "Teamwork",
+   "Project management",
+   "Problem solving",
+   "Research & analytical thinking",
+   "Adaptability & fast learning",
+   "Presenting ideas clearly"
+  ]
+ }
+}
