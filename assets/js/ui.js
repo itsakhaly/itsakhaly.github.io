@@ -89,11 +89,25 @@ document.querySelectorAll('.bookstage').forEach(st=>{
 const navH=()=>Math.round(nav.getBoundingClientRect().bottom+8);
 const setNavH=()=>document.documentElement.style.setProperty('--navh',navH()+'px');setNavH();addEventListener('resize',setNavH);
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href'),s=id.length>1&&document.querySelector(id);if(!s)return;
-  e.preventDefault();nav.classList.remove('open');menu.setAttribute('aria-expanded',false);
-  s.querySelectorAll('.reveal').forEach(r=>r.classList.add('in'));
-  const y=(id==='#hero'||id==='#strengths')?s.offsetTop*(id!=='#hero'):s.getBoundingClientRect().top+scrollY-navH();
-  scrollTo({top:Math.max(0,y),behavior:'smooth'});history.replaceState(null,'',id);}));
+// jump straight to the start of a section; re-aim after the scroll settles in case the page height changed on the way
+// (phone address bars hiding, images or fonts loading), so it never stops halfway
+const targetY=id=>{const s=document.querySelector(id);if(!s)return null;
+  if(id==='#hero')return 0; if(id==='#strengths')return s.offsetTop;
+  return Math.max(0,Math.round(s.getBoundingClientRect().top+scrollY-navH()));};
+let aim=null;
+function goTo(id){const y=targetY(id);if(y===null)return;
+  document.querySelector(id).querySelectorAll('.reveal').forEach(r=>r.classList.add('in'));
+  const run=aim={id,tries:0};scrollTo({top:y,behavior:'smooth'});
+  let last=-1,still=0;
+  (function watch(){if(aim!==run)return;
+    if(Math.abs(scrollY-last)<1)still++;else still=0; last=scrollY;
+    if(still>=6){const y2=targetY(id);
+      if(Math.abs(scrollY-y2)>2&&run.tries<4){run.tries++;still=0;scrollTo({top:y2,behavior:run.tries>1?'auto':'smooth'});}
+      else{aim=null;return;}}
+    requestAnimationFrame(watch);})();}
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{aim=null},{passive:true}));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2||!document.querySelector(id))return;
+  e.preventDefault();nav.classList.remove('open');menu.setAttribute('aria-expanded',false);goTo(id);history.replaceState(null,'',id);}));
 addEventListener('click',e=>{if(!nav.contains(e.target))nav.classList.remove('open')});
 const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const mark=()=>{const y=innerHeight*.35;let k=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<y)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))};
