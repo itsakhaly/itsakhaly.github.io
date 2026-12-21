@@ -8,6 +8,10 @@ A single-page site in dark navy frosted glass:
 - draggable glass strength bubbles that show what each combination creates
 - experience with certificates, projects (including a readable 3D thesis book and the EGX poster), tools, skills, education and contact
 
+## Digital business card
+
+`card/` is a stand-alone page at https://itsakhaly.github.io/card/, opened by the QR code and the NFC chip on the printed card. It offers one-tap **Save contact** (`card/ali-khamis-ali.vcf`), call, WhatsApp, email, LinkedIn, portfolio and CV, plus share and copy-link buttons. It is hand-written HTML and is not touched by the build.
+
 ## Project layout
 
 ```
