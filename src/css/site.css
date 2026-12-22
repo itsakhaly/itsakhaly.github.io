@@ -103,7 +103,8 @@ h2{font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.12;margin:10px 0
 
 /* ===== Navigation ===== */
 nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:22px;align-items:center;padding:8px 10px 8px 20px;border-radius:18px;width:max-content;max-width:calc(100% - 20px)}
-.logo{font-weight:800;letter-spacing:3px;font-size:14px;text-decoration:none}
+.logo{display:inline-flex;align-items:center;font-weight:800;letter-spacing:3px;font-size:14px;text-decoration:none}
+.logo img{display:block;width:28px;height:28px;flex:none;margin-right:10px}
 .logo span{color:var(--sky)}
 nav ul{display:flex;gap:2px;list-style:none;font-size:13px;color:var(--mute)}
 nav ul a{display:block;padding:7px 11px;border-radius:10px;text-decoration:none;transition:background .2s,color .2s}
