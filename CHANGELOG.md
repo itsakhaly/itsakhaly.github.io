@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.1.0 (22 December 2026)
+
+Business card redesign and new logo.
+
+- Digital card at /card redesigned in navy, ivory and brass, matching the printed card
+- The card flips on tap to show its back: contacts and a QR code that saves the contact
+- Full-screen QR mode for scanning, share and copy-link buttons
+- Card can be added to the Home screen as an app ("itsakhaly card") and works offline
+- New smiley logo for the favicon, app icons, card and contact photo
+- Build tool esbuild updated to 0.28.1 (security update from Dependabot)
+
 ## v1.0.0 (21 December 2026)
 
 First full release of the portfolio.
