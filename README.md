@@ -10,7 +10,7 @@ A single-page site in dark navy frosted glass:
 
 ## Digital business card
 
-`card/` is a stand-alone page at https://itsakhaly.github.io/card/ (tab name "itsakhaly card"), opened by the QR code and the NFC chip on the printed card. The card flips on tap to show its back, and it offers one-tap **Save contact** (`card/ali-khamis-ali.vcf`), call, WhatsApp, email, LinkedIn, portfolio and CV, a full-screen QR code (`/card/#qr`), and share and copy-link buttons. It installs as a Home screen app (`manifest.webmanifest`) and works offline (`sw.js`). It is hand-written HTML and is not touched by the build.
+`card/` is a stand-alone page at https://itsakhaly.github.io/card/ (tab name "itsakhaly card"), opened by the QR code and the NFC chip on the printed card. Its front shows an airliner climbing past a control tower on a half globe, as on the printed card. The card flips on tap to show its back, and it offers one-tap **Save contact** (`card/ali-khamis-ali.vcf`), call, WhatsApp, email, LinkedIn, portfolio and CV, a full-screen QR code (`/card/#qr`), and share and copy-link buttons. It installs as a Home screen app (`manifest.webmanifest`) and works offline (`sw.js`). It is hand-written HTML and is not touched by the build.
 
 ## Project layout
 

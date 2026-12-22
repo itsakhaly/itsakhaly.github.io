@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.2.0 (22 December 2026)
+
+New card artwork and a logo in the top bar.
+
+- Card front: an airliner climbing past a control tower on a measured half globe replaces the Zanzibar to Kuala Lumpur route; the runway sits on the name's baseline
+- New link preview image for the card page
+- Smiley logo before AKHALY in the portfolio's top bar
+- Card app cache renamed (v7), so cards saved to the Home screen pick up the new design
+
 ## v1.1.0 (22 December 2026)
 
 Business card redesign and new logo.
