@@ -1,5 +1,5 @@
 // Keeps the card working offline, so it opens instantly when you show it to someone.
-const CACHE='akhaly-card-v6',FILES=['./','index.html','ali-khamis-ali.vcf','manifest.webmanifest','icon-192.png','logo.png','icon-512.png',
+const CACHE='akhaly-card-v7',FILES=['./','index.html','ali-khamis-ali.vcf','manifest.webmanifest','icon-192.png','logo.png','icon-512.png',
  '../assets/fonts/inter-latin-400-normal.woff2','../assets/fonts/inter-latin-600-normal.woff2','../assets/fonts/inter-latin-800-normal.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
