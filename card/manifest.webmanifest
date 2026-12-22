@@ -1,0 +1,37 @@
+{
+ "name": "Ali Khamis Ali - Business card",
+ "short_name": "Akhaly card",
+ "description": "Digital business card of Ali Khamis Ali",
+ "start_url": "/card/",
+ "scope": "/card/",
+ "display": "standalone",
+ "background_color": "#0B1A2C",
+ "theme_color": "#0B1A2C",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Show my QR code",
+   "short_name": "QR code",
+   "url": "/card/#qr",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}
